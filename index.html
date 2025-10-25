@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page Convite</title>
+    <style>
+        /* --- Configuração Geral --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #FFFFFF;
+            color: #222222;
+            
+            /* MUDANÇA: Prepara o body para o "sticky footer" */
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* Ocupa a altura inteira da tela */
+            box-sizing: border-box;
+            padding: 20px; 
+        }
+
+        /* --- NOVO: Wrapper da Página --- */
+        /* Este wrapper cresce para ocupar o espaço e empurrar o rodapé para baixo */
+        #page-wrapper {
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* Centraliza o .main-container verticalmente */
+            align-items: center; /* Centraliza o .main-container horizontalmente */
+            flex-grow: 1; /* <-- A MÁGICA ESTÁ AQUI */
+            width: 100%;
+        }
+
+        /* --- Container Principal --- */
+        .main-container {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* O .content-wrapper "desaparece" no mobile */
+        .content-wrapper {
+            display: contents;
+        }
+
+        /* --- Wrapper do Texto (Head/Subhead) --- */
+        .text-wrapper {
+            order: 1; /* 1. Texto */
+        }
+        
+        .text-wrapper h1 {
+            font-size: 2.5rem;
+            color: #222222;
+            margin-top: 0;
+        }
+
+        .text-wrapper .subhead {
+            font-size: 1.1rem;
+            color: #555555;
+        }
+
+        /* --- Wrapper do Vídeo --- */
+        .video-wrapper {
+            flex-shrink: 0;
+            order: 2; /* 2. Vídeo */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            max-width: 360px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Formulário --- */
+        .modern-form {
+            order: 3; /* 3. Formulário */
+            padding: 10px;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .form-input {
+            width: 100%;
+            border: none;
+            border-bottom: 2px solid #cccccc; 
+            padding: 10px 0;
+            font-size: 1rem;
+            background-color: transparent;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-label {
+            position: absolute;
+            top: 10px;
+            left: 0;
+            font-size: 1rem;
+            color: #555555;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus + .form-label,
+        .form-input:not(:placeholder-shown) + .form-label {
+            top: -15px;
+            font-size: 0.8rem;
+            color: #7A9D7A;
+        }
+
+        .form-input:focus {
+            border-bottom-color: #7A9D7A;
+        }
+
+        .cta-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: #7A9D7A;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(122, 157, 122, 0.4);
+        }
+
+        /* --- Layout Desktop / Tablet --- */
+        @media (min-width: 768px) {
+            
+            /* (Regra do body dentro do media query foi removida) */
+            
+            .main-container {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                align-items: center; 
+                gap: 0 40px; 
+            }
+
+            .content-wrapper {
+                display: flex;
+                flex-direction: column;
+                justify-content: center; /* Centraliza o bloco texto+form */
+                height: 100%; 
+                order: 0; 
+            }
+
+            .text-wrapper {
+                order: 0;
+                padding: 40px 0 10px 0;
+            }
+
+            .modern-form {
+                order: 0;
+                padding: 10px 0 40px 0;
+            }
+
+            .video-wrapper {
+                order: 0;
+                padding: 40px 0;
+            }
+
+             .video-wrapper video {
+                max-width: 320px;
+            }
+        }
+
+        /* --- MUDANÇA: Estilos do Rodapé (Não mais fixo) --- */
+        .site-footer {
+            /* Remove 'position: fixed;' e relacionados */
+            width: 100%;
+            background-color: transparent; 
+            padding: 20px 0; /* Espaçamento vertical */
+            text-align: center;
+            
+            /* Estilo "sério" e discreto */
+            font-size: 0.9rem;
+            color: #777777; /* Cinza claro */
+            flex-shrink: 0; /* Impede que o rodapé encolha */
+        }
+
+        .site-footer p {
+            margin: 0; 
+        }
+
+        .site-footer a {
+            color: #555555; 
+            text-decoration: none; 
+            font-weight: 600;
+        }
+
+        .site-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (min-width: 1024px){
+            .video-wrapper video {
+                max-width: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NOVO WRAPPER ENVOLVENDO O CONTEÚDO PRINCIPAL -->
+    <div id="page-wrapper">
+        <div class="main-container">
+
+            <div class="content-wrapper">
+                
+                <div class="text-wrapper">
+                    <h1>Estrutura Inicial</h1>
+                    <p class="subhead">Descubra de graça como começar a gerar renda com ferramentas gratuitas que você ja carrega nas mãos!</p>
+                </div>
+                
+                <form class="modern-form">
+                    
+                    <div class="form-group">
+                        <input type="text" id="name" class="form-input" placeholder=" " required>
+                        <label for="name" class="form-label">Seu nome</label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="email" id="email" class="form-input" placeholder=" " required>
+                        <label for="email" class="form-label">Seu melhor e-mail</label>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="tel" id="phone" class="form-input" placeholder=" ">
+                        <label for="phone" class="form-label">Seu WhatsApp</label>
+                    </div>
+
+                    <button type="submit" class="cta-button">Receber no whatsapp agora!</button>
+                </form>
+
+            </div> <div class="video-wrapper">
+                <video src="video/WhatsApp Video 2025-10-18 at 17.56.17.mp4" controls autoplay muted loop playsinline>
+                    Seu navegador não suporta o vídeo.
+                </video>
+            </div>
+            
+        </div>
+    </div> <!-- FIM DO #page-wrapper -->
+
+    <!-- RODAPÉ AGORA FICA FORA DO WRAPPER -->
+    <footer class="site-footer">
+        <p>Desenvolvido por <a href="https://www.instagram.com/luisjoenck/" target="_blank" rel="noopener noreferrer">@luisJoenck</a></p>
+    </footer>
+
+</body>
+</html>
